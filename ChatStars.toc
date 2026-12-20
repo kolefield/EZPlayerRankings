@@ -1,0 +1,10 @@
+## Interface: 16001
+## Title: EZ Player Rankings
+## Author: Multon
+## Notes: Right-click a chat name or player frame to save a private, account-wide rating. Type /ezpr to preview the scale.
+## Category: Chat
+## IconAtlas: auctionhouse-icon-favorite
+## Version: 1.1.1
+## SavedVariables: ChatStarsDB
+
+ChatStars.lua

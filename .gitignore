@@ -1,0 +1,9 @@
+*.zip
+*.bak
+*.log
+.vs/
+.vscode/
+.idea/
+.release/
+WTF/
+SavedVariables/

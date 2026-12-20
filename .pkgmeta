@@ -1,0 +1,4 @@
+package-as: ChatStars
+ignore:
+  - README.md
+  - docs
