@@ -4,7 +4,8 @@
 ## Notes: Right-click a chat name or player frame to save a private, account-wide rating. Type /ezpr to preview the scale.
 ## Category: Chat
 ## IconAtlas: auctionhouse-icon-favorite
-## Version: 1.1.1
+## Version: @project-version@
+## X-Curse-Project-ID: 1890010
 ## SavedVariables: ChatStarsDB
 
 ChatStars.lua
