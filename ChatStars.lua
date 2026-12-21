@@ -30,9 +30,19 @@ local function fullName(value, surname)
     if name ~= "" then return name end
 end
 
+-- Chat links can identify a player by name alone. Compare the same full
+-- name key used by the account-wide ratings, including the surname.
+local function isOtherPlayer(key)
+    local me = fullName(UnitNameUnmodified("player"))
+    return me and key ~= strlower(me)
+end
+
 local function badgeFor(value, surname)
     local name = fullName(value, surname)
-    return name and badges[ratings[strlower(name)]]
+    if not name then return end
+    local key = strlower(name)
+    local badge = badges[ratings[key]]
+    if badge and isOtherPlayer(key) then return badge end
 end
 
 -- Use the tooltip's own identity so a fast mouse move cannot mix up players.
@@ -86,6 +96,7 @@ end
 local function addRatingMenu(root, name)
     if not name then return end
     local key = strlower(name)
+    if not isOtherPlayer(key) then return end
     local current = badges[ratings[key]]
     local menu = root:CreateButton(current and ("Rate player  " .. current) or "Rate player")
     local function selected(score)
@@ -115,6 +126,8 @@ local function rateUnit(_, root, context)
     if not context or not canaccessvalue(context.unit) or not context.unit then return end
     local player = UnitIsPlayer(context.unit)
     if not canaccessvalue(player) or not player then return end
+    local isMe = UnitIsUnit(context.unit, "player")
+    if not canaccessvalue(isMe) or isMe then return end
     -- Forever captures both parts from UnitNameUnmodified when the menu opens.
     -- Keep that identity even if "target" or a group slot changes before selection.
     addRatingMenu(root, fullName(context.name, context.surname))
@@ -130,7 +143,7 @@ loader:SetScript("OnEvent", function(self, _, loaded)
     ratings = ChatStarsDB.ratings
     Menu.ModifyMenu("MENU_UNIT_FRIEND", rateChat)
     for _, kind in ipairs({
-        "SELF", "PLAYER", "ENEMY_PLAYER", "PARTY", "RAID_PLAYER", "RAID",
+        "PLAYER", "ENEMY_PLAYER", "PARTY", "RAID_PLAYER", "RAID",
         "TARGET", "FOCUS", "ARENAENEMY",
     }) do
         Menu.ModifyMenu("MENU_UNIT_" .. kind, rateUnit)
